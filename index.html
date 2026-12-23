@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0052ff"><title>BASE BUILDER</title>
+<style>
+:root{--blue:#0052ff;--ink:#101828;--muted:#667085;--line:#e6eaf2;--bg:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink)}
+main{max-width:560px;margin:auto;padding:25px 17px 40px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:34px}.logo{height:36px;width:36px;border-radius:11px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900;font-size:21px}.brand{font-weight:900;letter-spacing:-.4px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px;margin-top:2px}
+h1{font-size:30px;line-height:1.08;letter-spacing:-1px;margin:0 0 9px}.sub{font-size:14px;line-height:1.55;color:var(--muted);margin:0 0 22px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:0 8px 28px #18284a08}label{font-size:11px;font-weight:850;display:block;margin-bottom:8px}
+.inputrow{display:flex;gap:8px}input{flex:1;min-width:0;border:1px solid #d8deea;border-radius:11px;padding:13px;font-size:15px;outline:0}input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #0052ff18}
+button{border:0;border-radius:11px;background:var(--blue);color:white;padding:0 16px;height:45px;font-size:13px;font-weight:800;cursor:pointer}button:disabled{opacity:.55}
+.hint{font-size:10px;line-height:1.5;color:var(--muted);margin:10px 1px 0}#error{display:none;color:#b42318;font-size:12px;margin-top:10px}
+#result{display:none;margin-top:19px}.card{position:relative;overflow:hidden;border-radius:21px;padding:21px;color:#fff;background:linear-gradient(130deg,#0044df,#1266ff 58%,#73a1ff);box-shadow:0 16px 36px #0052ff30}
+.card:before{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff25;border-radius:50%;right:-110px;top:-140px;box-shadow:0 0 0 25px #ffffff08,0 0 0 55px #ffffff06;pointer-events:none}
+.top{display:flex;justify-content:space-between;align-items:center;position:relative}.cb{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:900}.clogo{height:28px;width:28px;background:#fff;color:var(--blue);border-radius:8px;display:grid;place-items:center}.tag{border:1px solid #ffffff75;border-radius:99px;padding:6px 8px;font-size:8px;font-weight:900;letter-spacing:1px}
+.profile{display:flex;align-items:center;gap:12px;margin:27px 0 20px;position:relative}.avatar{height:58px;width:58px;border:2px solid #fff;border-radius:50%;background:#e5edff;color:var(--blue);display:grid;place-items:center;font-size:20px;font-weight:900;overflow:hidden;flex:none}.avatar img{height:100%;width:100%;object-fit:cover}.pname{font-size:18px;font-weight:900;line-height:1.2}.handle{font-size:12px;color:#e4edff;margin-top:4px}
+.kicker{font-size:9px;letter-spacing:1.8px;font-weight:900;color:#e3ecff;position:relative}.score{font-size:43px;font-weight:950;letter-spacing:-2px;line-height:1.12;margin:5px 0 15px;position:relative}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative}.stat{background:#ffffff19;border:1px solid #ffffff2b;border-radius:12px;padding:10px 8px}.stat b{display:block;font-size:17px}.stat span{font-size:8px;color:#e4edff;display:block;margin-top:3px;line-height:1.35}
+.foot{display:flex;justify-content:space-between;border-top:1px solid #ffffff45;margin-top:16px;padding-top:11px;font-size:9px;color:#e4edff;position:relative}.fine{font-size:9px;color:#e4edff;line-height:1.4;margin-top:10px;position:relative}
+.actions{display:flex;gap:9px;margin-top:11px}.actions button{flex:1}.secondary{background:#fff;color:var(--blue);border:1px solid #cbd9ff}
+.status{font-size:10px;line-height:1.5;color:var(--muted);margin:10px 2px 0}.posts{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px}.posts h3{font-size:12px;margin:0 0 9px}.post{font-size:11px;line-height:1.45;padding:9px 0;border-top:1px solid var(--line)}.post a{color:var(--blue);text-decoration:none;font-weight:700}
+footer{text-align:center;color:#98a2b3;font-size:10px;margin-top:25px}
+@media(max-width:390px){.inputrow{flex-direction:column}.inputrow button{width:100%}.score{font-size:38px}}
+</style></head>
+<body><main>
+<header><div class="logo">B</div><div class="brand">BASE BUILDER<small>COMMUNITY ACTIVITY CARD</small></div></header>
+<h1>Your Base activity,<br>in one card.</h1>
+<p class="sub">Enter your X username to check recent Base activity and create a shareable card.</p>
+<section class="panel"><label for="username">X USERNAME</label><div class="inputrow"><input id="username" placeholder="@username" maxlength="15" autocomplete="off"><button id="analyze">Analyze & create card</button></div><p class="hint">Checks a recent sample of public posts available through X API. No wallet connection or sign-up.</p><div id="error"></div></section>
+<section id="result">
+<div class="card" id="card">
+<div class="top"><div class="cb"><div class="clogo">B</div> BASE BUILDER</div><div class="tag">COMMUNITY CONTRIBUTOR</div></div>
+<div class="profile"><div class="avatar" id="avatar">B</div><div><div class="pname" id="name">Base Builder</div><div class="handle" id="handle">@username</div></div></div>
+<div class="kicker">BASE CONTRIBUTION SCORE</div><div class="score" id="score">0</div>
+<div class="stats"><div class="stat"><b id="posts">0</b><span>BASE POSTS FOUND</span></div><div class="stat"><b id="engagement">0</b><span>LIKES + REPOSTS</span></div><div class="stat"><b id="followers">—</b><span>FOLLOWERS</span></div></div>
+<div class="foot"><span>BUILT ON BASE</span><span>BASE BUILDER</span></div><div class="fine" id="cardnote">Based on recent public X posts.</div>
+</div>
+<div class="actions"><button id="download">Download PNG</button><button id="share" class="secondary">Share on X</button></div>
+<div class="status" id="status"></div>
+<div class="posts" id="recent" style="display:none"><h3>Recent Base-related posts</h3><div id="postlist"></div></div>
+</section><footer>Independent community tool · Not affiliated with Base or X</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);let latest=null;
+function err(t){$('error').textContent=t;$('error').style.display='block'}
+function initials(n){return (n||'B').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'B'}
+$('analyze').onclick=async()=>{
+ $('error').style.display='none';const username=$('username').value.trim().replace(/^@/,'');
+ if(!/^[A-Za-z0-9_]{1,15}$/.test(username))return err('Please enter a valid X username.');
+ $('analyze').disabled=true;$('analyze').textContent='Analyzing…';$('result').style.display='none';
+ try{
+  const r=await fetch('/api/analyze?username='+encodeURIComponent(username));const d=await r.json();
+  if(!r.ok)throw new Error(d.error||'Could not analyze this account.');
+  latest=d;const u=d.user;
+  $('name').textContent=u.name;$('handle').textContent='@'+u.username;
+  $('avatar').innerHTML='';const fallback=document.createElement('span');fallback.textContent=initials(u.name);$('avatar').appendChild(fallback);
+  if(u.profile_image_url){const img=new Image();img.crossOrigin='anonymous';img.alt='';img.src=u.profile_image_url;img.onload=()=>{$('avatar').innerHTML='';$('avatar').appendChild(img)}}
+  $('score').textContent=d.score.toLocaleString();$('posts').textContent=d.base_posts_found.toLocaleString();
+  $('engagement').textContent=(d.likes+d.reposts).toLocaleString();$('followers').textContent=u.followers_count==null?'—':d3(u.followers_count);
+  $('cardnote').textContent=`Scored from ${d.sample_size} recent posts checked · ${d.note}`;
+  $('status').textContent='Analysis complete. Counts reflect the recent posts X made available, not lifetime totals.';
+  const list=$('postlist');list.innerHTML='';
+  if(d.recent_base_posts.length){$('recent').style.display='block';d.recent_base_posts.forEach(p=>{const div=document.createElement('div');div.className='post';const t=document.createElement('div');t.textContent=p.text;const a=document.createElement('a');a.href=p.url;a.target='_blank';a.rel='noopener';a.textContent='View post';div.append(t,a);list.appendChild(div)})}else{$('recent').style.display='none'}
+  $('result').style.display='block';$('result').scrollIntoView({behavior:'smooth',block:'start'});
+ }catch(e){err(e.message);$('status').textContent='If X API access is not included in your plan, the server will show the API error here.'}
+ finally{$('analyze').disabled=false;$('analyze').textContent='Analyze & create card'}
+};
+function d3(n){return new Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}).format(n)}
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+async function exportCard(){
+ if(!latest)throw new Error('Analyze a username first.');
+ const c=document.createElement('canvas'),ctx=c.getContext('2d');c.width=1200;c.height=760;
+ const g=ctx.createLinearGradient(0,0,1200,760);g.addColorStop(0,'#0044df');g.addColorStop(.58,'#1266ff');g.addColorStop(1,'#73a1ff');ctx.fillStyle=g;roundRect(ctx,0,0,1200,760,46);
+ ctx.strokeStyle='#ffffff25';ctx.lineWidth=3;ctx.beginPath();ctx.arc(1110,80,220,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.arc(1110,80,270,0,Math.PI*2);ctx.stroke();
+ ctx.fillStyle='#fff';roundRect(ctx,58,54,58,58,15);ctx.fillStyle='#0052ff';ctx.font='900 40px Arial';ctx.fillText('B',74,96);
+ ctx.fillStyle='#fff';ctx.font='bold 30px Arial';ctx.fillText('BASE BUILDER',135,93);
+ ctx.font='bold 17px Arial';ctx.fillStyle='#e4edff';ctx.fillText('COMMUNITY CONTRIBUTOR',870,90);
+ // avatar image is attempted; initials fallback always works.
+ let avatarDrawn=false;
+ if(latest.user.profile_image_url){try{const im=new Image();im.crossOrigin='anonymous';im.src=latest.user.profile_image_url;await new Promise((resolve,reject)=>{im.onload=resolve;im.onerror=reject});ctx.save();ctx.beginPath();ctx.arc(115,220,54,0,Math.PI*2);ctx.clip();ctx.drawImage(im,61,166,108,108);ctx.restore();avatarDrawn=true}catch(_){}}
+ if(!avatarDrawn){ctx.fillStyle='#e5edff';ctx.beginPath();ctx.arc(115,220,54,0,Math.PI*2);ctx.fill();ctx.fillStyle='#0052ff';ctx.font='bold 35px Arial';ctx.textAlign='center';ctx.fillText(initials(latest.user.name),115,232);ctx.textAlign='left'}
+ ctx.fillStyle='#fff';ctx.font='bold 34px Arial';ctx.fillText(latest.user.name.slice(0,28),195,215);ctx.font='24px Arial';ctx.fillStyle='#e4edff';ctx.fillText('@'+latest.user.username,195,252);
+ ctx.font='bold 20px Arial';ctx.fillText('BASE CONTRIBUTION SCORE',62,345);ctx.fillStyle='#fff';ctx.font='900 92px Arial';ctx.fillText(String(latest.score),62,445);
+ const boxes=[['BASE POSTS FOUND',latest.base_posts_found],['LIKES + REPOSTS',latest.likes+latest.reposts],['FOLLOWERS',latest.user.followers_count??'—']];
+ boxes.forEach((b,i)=>{const x=62+i*370;ctx.fillStyle='#ffffff20';roundRect(ctx,x,500,340,112,18);ctx.fillStyle='#fff';ctx.font='bold 36px Arial';ctx.fillText(d3(Number(b[1]))||String(b[1]),x+22,550);ctx.font='bold 16px Arial';ctx.fillStyle='#e4edff';ctx.fillText(b[0],x+22,585)});
+ ctx.strokeStyle='#ffffff60';ctx.beginPath();ctx.moveTo(62,655);ctx.lineTo(1138,655);ctx.stroke();ctx.fillStyle='#e4edff';ctx.font='17px Arial';ctx.fillText('BUILT ON BASE',62,695);ctx.textAlign='right';ctx.fillText('BASE BUILDER',1138,695);ctx.textAlign='left';
+ ctx.fillStyle='#e4edff';ctx.font='13px Arial';ctx.fillText(`Recent-post sample · ${latest.sample_size} posts checked · Not an official Base product`,62,730);
+ return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(new Error('PNG export failed')),'image/png'));
+}
+$('download').onclick=async()=>{try{const blob=await exportCard();const a=document.createElement('a');const u=URL.createObjectURL(blob);a.href=u;a.download='base-builder-'+latest.user.username+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}catch(e){$('status').textContent=e.message}};
+$('share').onclick=()=>{if(!latest)return;const text=encodeURIComponent(`I checked my recent Base community activity with BASE BUILDER. ${latest.base_posts_found} Base-related posts found and a contribution score of ${latest.score}. Check yours!`);window.open('https://twitter.com/intent/tweet?text='+text,'_blank','noopener')};
+$('username').addEventListener('keydown',e=>{if(e.key==='Enter')$('analyze').click()});
+</script></body></html>
